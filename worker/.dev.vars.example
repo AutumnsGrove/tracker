@@ -3,3 +3,6 @@
 # What `node scripts/hash-password.mjs` prints. Use a throwaway password on your own machine.
 # Keep the single quotes: the value has $ signs in it.
 LOGBOOK_PASSWORD_HASH=''
+
+# Notifications: what `node scripts/vapid-key.mjs` prints. Leave empty to turn them off.
+LOGBOOK_VAPID_KEY=''

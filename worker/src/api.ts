@@ -7,6 +7,7 @@ import { kindRoutes } from './data/kinds';
 import { todoRoutes } from './data/todos';
 import type { Env } from './env';
 import { login } from './login';
+import { pushRoutes } from './push/routes';
 import { notAllowed, plain, reads, withHeaders } from './reply';
 import { route, type Route } from './router';
 import { clearedCookie, endSession, session } from './session';
@@ -33,6 +34,7 @@ const signedInRoutes = (key: string): Route[] => [
   ...goalRoutes,
   ...journalRoutes,
   ...backupRoutes,
+  ...pushRoutes,
   ...absentRoutes,
 ];
 

@@ -9,7 +9,6 @@ const off = (why: string) => async () => {
 const noUpdating = async () => {
   throw new Refused(409, 'This copy updates itself. Every change is deployed for you.');
 };
-const noPush = off('Notifications are not set up on this install.');
 const noModel = off('No model is set up.');
 
 export const absentRoutes: Route[] = [
@@ -17,10 +16,6 @@ export const absentRoutes: Route[] = [
   ['GET', '/api/update', async () => ok({ hosted: true, installed: false, pending: false })],
   ['POST', '/api/update/check', noUpdating],
   ['POST', '/api/update/apply', noUpdating],
-  ['GET', '/api/push', async () => ok({ enabled: false })],
-  ['POST', '/api/push/subscribe', noPush],
-  ['POST', '/api/push/unsubscribe', noPush],
-  ['POST', '/api/push/test', noPush],
   [
     'GET',
     '/api/assist',

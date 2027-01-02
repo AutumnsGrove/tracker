@@ -61,7 +61,7 @@ goal, the monthly check-in, settings and the extra states, in light and dark.
 | The interface from the mockups, with its backend (decision 51) | built, browser and accessibility tests in CI, live on the board; a dedicated real-phone pass is still worth doing |
 | The model helper (decisions 55 to 60) | built; key set on the board; weighting prompt v4 live (90.6% dev and 79.3% holdout on the bench, `docs/BENCH.md`); each install still needs its own key |
 | Weighting benchmark and prompt hill climb (decision 61) | built; 93 synthetic cases, scorer, runner and the `weighting-bench` skill; `typesafe/jev-1.16` kept over `liquid/d1.3-ultra` and `morph/reflex` (`bench/weighting/RESULTS.md`) |
-| The hosted copy for Matt: Worker and D1, one-password login, push, helper (decisions 62 to 66) | being built; slices 1 to 4 of 6 in `docs/HOSTED.md` |
+| The hosted copy for Matt: Worker and D1, one-password login, push, helper (decisions 62 to 66) | being built; slices 1 to 5 of 6 in `docs/HOSTED.md` |
 
 ## First working version (2026-12-30)
 Tonight's agenda: `docs/handoffs/2026-12-30-tonight.md`.

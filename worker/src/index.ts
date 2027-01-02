@@ -3,6 +3,7 @@ import { api } from './api';
 import { serveApp } from './assets';
 import { backup } from './backup';
 import type { Env } from './env';
+import { nudge } from './push/nudge';
 import { Refused } from './refused';
 import { notAllowed, plain, reads, withHeaders } from './reply';
 
@@ -47,8 +48,18 @@ function health(request: Request, env: Env): Response {
   );
 }
 
+/** The Cron Triggers of wrangler.jsonc, in UTC. */
+export const crons = { backup: '20 8 * * *', nudge: '*/15 * * * *' };
+
+// A run that fails is thrown, so that Cloudflare records it as failed.
+async function scheduled({ cron, scheduledTime }: ScheduledController, env: Env): Promise<void> {
+  const now = new Date(scheduledTime);
+  if (cron === crons.backup) await backup(env, now);
+  else if (cron === crons.nudge) await nudge(env, now);
+  else throw new Error(`nothing is scheduled for ${cron}`);
+}
+
 export default {
   fetch: (request, env) => handle(request, env),
-  // A night that fails is thrown, so that Cloudflare records the run as failed.
-  scheduled: (controller, env) => backup(env, new Date(controller.scheduledTime)),
+  scheduled,
 } satisfies ExportedHandler<Env>;

@@ -87,7 +87,6 @@ describe('settings', () => {
 describe('what this copy does not have yet, or ever', () => {
   it('answers like an install without it', async () => {
     expect(await send('GET', '/api/backup', undefined, 200)).toStrictEqual({});
-    expect(await send('GET', '/api/push', undefined, 200)).toStrictEqual({ enabled: false });
     expect(await send('GET', '/api/assist', undefined, 200)).toStrictEqual({
       configured: false,
       on: false,
@@ -95,9 +94,6 @@ describe('what this copy does not have yet, or ever', () => {
       spent_usd: 0,
       cap_usd: 0,
     });
-    for (const path of ['/api/push/subscribe', '/api/push/unsubscribe', '/api/push/test']) {
-      await send('POST', path, {}, 503);
-    }
     await send('POST', '/api/assist/read', {}, 503);
     await send('POST', '/api/assist/interview', {}, 503);
   });

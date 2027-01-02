@@ -59,9 +59,10 @@ being built.
 
 `logbook --env-file <path> serve` reads these from a file; a variable already set wins.
 
-The hosted copy has one setting of its own, a Worker secret (`worker/.dev.vars.example`):
-`LOGBOOK_PASSWORD_HASH`, what `node worker/scripts/hash-password.mjs` prints. Without it nobody can
-sign in.
+The hosted copy's settings are Worker secrets (`worker/.dev.vars.example`):
+`LOGBOOK_PASSWORD_HASH`, what `node worker/scripts/hash-password.mjs` prints (without it nobody can
+sign in), and `LOGBOOK_VAPID_KEY`, what `node worker/scripts/vapid-key.mjs` prints (without it there
+are no notifications).
 
 Make a notification key for a new install with `go run ./cmd/logbook pushkey` (in the image,
 `/logbook pushkey`), and keep the output only in `.env`.

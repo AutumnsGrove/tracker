@@ -187,3 +187,8 @@ Appended, never edited.
     file that does not is deleted. A database with no tables is refused. Restoring loads the file
     with `wrangler d1 execute --file`, the one step `cf` has no command for. Nothing alerts on a
     failed night beyond the Worker's logs (turned on for this) and the date in Settings.
+71. 2027-01-02 (the agent, for Autumn to overrule): hosted notifications are a port of
+    `shared-shell/webpush` to WebCrypto, checked against the RFC 8291 example, with no new library.
+    The Worker secret is `private.public`, because WebCrypto cannot derive the public half, so it is
+    not interchangeable with the board's key. A Cron Trigger every quarter hour applies the board's
+    nudge rules (decision 54), so a notification can be up to 15 minutes later than the board's.

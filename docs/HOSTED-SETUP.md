@@ -121,6 +121,30 @@ everything Matt has typed:
 - **D1 Time Travel** (7 days on Workers Free, 30 on Paid; `cf d1 time-travel`) is a second line, not
   the backup: it restores in place and goes when the database does.
 
+## 8. Turn notifications on
+Make this copy its own key. It is not the board's.
+
+    cf workers secrets update LOGBOOK_VAPID_KEY --worker <worker name> --type secret_text \
+      --text "$(node worker/scripts/vapid-key.mjs)"
+
+**A new key ends every phone's subscription**: after changing it, turn notifications off and on again
+on the phone. The two schedules (the nightly backup, and the quarter-hourly look at whether today's
+notification is due) come from `worker/wrangler.jsonc` and are set by every deploy. `cf` has no
+command to run for them.
+
+## 9. Matt's iPhone
+An iPhone only sends notifications to an app on the Home Screen.
+
+1. In Safari open `https://<hostname>`, sign in, then **Share** and **Add to Home Screen**.
+2. Open Logbook from the Home Screen (sign in again there), go to **Settings**, turn **Reminders** on,
+   then **Turn on notifications** and allow them.
+3. **Send a test notification** and check it arrives with the phone locked. This is the proof that
+   has not been done: nothing here has reached a real phone.
+4. One notification a day at most, from 17:00 his time, outside quiet hours, and only in a week where
+   something got done. Nothing done means nothing sent.
+
+After a deploy, close the app completely and open it **twice** before the new version shows.
+
 ## Try it on your own machine first
 No account is needed:
 

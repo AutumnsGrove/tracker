@@ -3,7 +3,7 @@ import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { backup, dump } from '../src/backup';
 import type { Env } from '../src/env';
-import worker from '../src/index';
+import worker, { crons } from '../src/index';
 import { send, useEmptyLogbook } from './client';
 
 useEmptyLogbook();
@@ -98,7 +98,7 @@ describe('a good night', () => {
   });
 
   it('runs from the cron trigger, dated by the schedule', async () => {
-    await worker.scheduled!({ scheduledTime: night.getTime() } as ScheduledController, env);
+    await worker.scheduled!({ cron: crons.backup, scheduledTime: night.getTime() } as ScheduledController, env);
     expect(await keys()).toStrictEqual(['db/logbook-2031-03-05.sql']);
   });
 });

@@ -28,7 +28,6 @@ bodies, status codes and sentences, on D1. Only these answer differently:
 | `GET /api/update` | `{"hosted": true, "installed": false, "pending": false}` |
 | `POST /api/update/check`, `POST /api/update/apply` | 409, in plain words: it updates itself |
 | `GET /api/backup` | the last night the Worker's own export was read back from its bucket |
-| `GET /api/push`, `POST /api/push/*` | `{"enabled": false}` and 503 until hosted notifications are built |
 | `GET /api/assist`, `POST /api/assist/*` | not configured and 503 until the hosted helper is built |
 
 ## Signing in (hosted copy only)
@@ -295,7 +294,11 @@ With `reminders` on, the server sends one notification a day, from 17:00 in the 
 settings and never in quiet hours, saying how many things got done this week. A week with nothing
 done sends nothing. It is not an HTTP route.
 
-`LOGBOOK_VAPID_KEY` holds this install's push key. Without it the subscribe and test routes answer
+On the hosted copy a Cron Trigger looks every quarter hour, so it arrives within 15 minutes of the
+board's rule.
+
+`LOGBOOK_VAPID_KEY` holds this install's push key (on the hosted copy a Worker secret, in the form
+`worker/scripts/vapid-key.mjs` prints). Without it the subscribe and test routes answer
 503 and `GET /api/push` says notifications are off.
 
 ### `GET /api/push`

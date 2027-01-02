@@ -27,8 +27,9 @@
   ],
   // Where the nightly backup goes (src/backup.ts): this copy's own bucket.
   "r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "logbook-hosted-backups" }],
-  // Every night at 08:20 UTC, the small hours in the Americas.
-  "triggers": { "crons": ["20 8 * * *"] },
+  // The nightly backup (08:20 UTC, the small hours in the Americas), and every quarter hour a look at
+  // whether today's notification is due. src/index.ts tells them apart, so change both together.
+  "triggers": { "crons": ["20 8 * * *", "*/15 * * * *"] },
   // So that a failed night can be read in the dashboard's logs. Errors only, never what was typed.
   "observability": { "enabled": true },
   "vars": { "VERSION": "dev" }

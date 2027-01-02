@@ -28,6 +28,8 @@ type Kinds = {
   int: number;
   bool: boolean;
   strings: string[];
+  /** Its own keys are the caller's to check. */
+  object: Record<string, unknown>;
 };
 export type Shape = Record<string, keyof Kinds>;
 /** A field left out, or null, is absent: an edit leaves it as it is. */
@@ -45,6 +47,8 @@ function fits(value: unknown, kind: keyof Kinds): boolean {
       return typeof value === 'boolean';
     case 'strings':
       return Array.isArray(value) && value.every((v) => v === null || typeof v === 'string');
+    case 'object':
+      return typeof value === 'object' && !Array.isArray(value);
   }
 }
 
